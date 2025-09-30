@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from './Navbar';
-import { Link } from 'react-router-dom';
+import { Link} from 'react-router-dom';
 
 // --- SVG ICON COMPONENTS ---
 // Using inline SVG components to keep everything in one file.
@@ -34,6 +34,7 @@ const CourseCategories = [
     "AI & Machine Learning", "Data Science", "Music & Audio Production"
 ];
 
+
 const topCategories = [
     { name: "Art & Design", icon: <ArtDesignIcon/>, courses: "35 Courses" },
     { name: "Science", icon: <ScienceIcon/>, courses: "50 Courses" },
@@ -53,7 +54,7 @@ const courses = [
         rating: 4.8,
         reviews: 18532,
         price: "$84.99",
-        image: "https://www.usnews.com/dims4/USNEWS/fb6e5fb/2147483647/crop/2000x1334+0+2/resize/970x647/quality/85/?url=https%3A%2F%2Fwww.usnews.com%2Fcmsmedia%2F65%2F62%2Fc9cb60d24ac89d56462b1228574a%2F201009-codingcomputer-stock.jpg",
+        image: "https://www.simplilearn.com/ice9/free_resources_article_thumb/is_web_development_good_career.jpg",
         tag: "popular"
     },
     {
@@ -149,66 +150,70 @@ const testimonials = [
     }
 ];
 
-// --- LANDING PAGE SECTIONS ---
-
 const Hero = () => {
+
     return (
-         <section className="relative bg-gray-900 text-white overflow-hidden">
-             {/* Subtle Aurora background */}
-            <div className="absolute top-0 left-0 w-full h-full opacity-40">
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600 rounded-full filter blur-3xl opacity-30 animate-blob"></div>
-                <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-                <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-pink-500 rounded-full filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
-            </div>
-            
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid md:grid-cols-2 gap-8 items-center min-h-[70vh] py-20 md:py-0">
-                    <div className="text-center md:text-left">
-                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4" style={{textShadow: '0 2px 4px rgba(0,0,0,0.3)'}}>
-                            Unlock Your Potential with <span className="text-purple-400">SKILLMINE</span>
-                        </h1>
-                        <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-xl mx-auto md:mx-0">
-                            Explore thousands of hands-on courses from expert instructors. Learn new skills, advance your career, and achieve your goals.
-                        </p>
-                        <form className="flex w-full max-w-md mx-auto md:mx-0 relative shadow-lg rounded-full">
-                             <input 
-                                type="text" 
-                                placeholder="What do you want to learn?" 
-                                className="w-full py-4 pl-6 pr-20 rounded-full border-2 border-transparent focus:outline-none focus:ring-4 focus:ring-purple-500/50 text-white" 
+    
+           <section className="relative bg-gray-900 text-white overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-full opacity-40">
+                    <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600 rounded-full filter blur-3xl opacity-30 animate-blob"></div>
+                    <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+                    <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-pink-500 rounded-full filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+                </div>
+                
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <div className="grid md:grid-cols-2 gap-8 items-center min-h-[60vh] md:min-h-[70vh] py-16 sm:py-24">
+                        <div className="text-center md:text-left">
+                           
+                             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4" style={{textShadow: '0 2px 4px rgba(0,0,0,0.3)'}}>
+                                Unlock Your Potential with <span className="text-purple-400">SKILLMINE</span>
+                            </h1>
+                            
+                            <p className="text-lg text-gray-300 mb-8 max-w-xl mx-auto md:mx-0">
+                                Explore thousands of hands-on courses from expert instructors. Learn new skills, advance your career, and achieve your goals.
+                            </p>
+                            
+                            <form className="flex w-full max-w-lg mx-auto md:mx-0 relative shadow-lg rounded-full">
+                                 <input 
+                                     type="text" 
+                                     placeholder="What do you want to learn?"                                   
+                                     className="w-full py-3 sm:py-4 pl-6 pr-20 rounded-full border-2 border-transparent focus:outline-none focus:ring-4 focus:ring-purple-500/50 text-white bg-white/10 placeholder-gray-400" 
+                                 />
+                                <button className="absolute right-2 top-1/2 -translate-y-1/2 bg-purple-600 text-white rounded-full p-3 hover:bg-purple-700 transition-colors focus:outline-none focus:ring-4 focus:ring-purple-500/50">
+                                    <SearchIcon className="w-6 h-6"/>
+                                </button>
+                            </form>
+
+                        </div>
+                        <div className="hidden md:block">
+                            <img 
+                                src="https://www.universitiesuk.ac.uk/sites/default/files/styles/content_banner_on_desktop/public/image-upload/getti/students-AdobeStock_428930939.jpeg?h=5cce16ed&itok=7d4tL_Af" 
+                                alt="Abstract representation of learning success"
+                                className="rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-500 w-full h-auto"
                             />
-                            <button className="absolute right-2 top-1/2 -translate-y-1/2 bg-purple-600 text-white rounded-full p-3 hover:bg-purple-700 transition-colors focus:outline-none focus:ring-4 focus:ring-purple-500/50">
-                                <SearchIcon className="w-6 h-6"/>
-                            </button>
-                        </form>
-                    </div>
-                    <div className="hidden md:block">
-                        <img 
-                            src="https://www.universitiesuk.ac.uk/sites/default/files/styles/content_banner_on_desktop/public/image-upload/getti/students-AdobeStock_428930939.jpeg?h=5cce16ed&itok=7d4tL_Af" 
-                            alt="Abstract representation of learning success"
-                            className="rounded-lg shadow-2xl transform hover:scale-105 transition-transform duration-500"
-                        />
+                        </div>
                     </div>
                 </div>
-            </div>
-             {/* Add a style tag for the blob animation */}
-            <style jsx global>{`
-                @keyframes blob {
-                    0% { transform: translate(0px, 0px) scale(1); }
-                    33% { transform: translate(30px, -50px) scale(1.1); }
-                    66% { transform: translate(-20px, 20px) scale(0.9); }
-                    100% { transform: translate(0px, 0px) scale(1); }
-                }
-                .animate-blob {
-                    animation: blob 7s infinite;
-                }
-                .animation-delay-2000 {
-                    animation-delay: 2s;
-                }
-                .animation-delay-4000 {
-                    animation-delay: 4s;
-                }
-            `}</style>
-        </section>
+                 
+                <style jsx global>{`
+                    @keyframes blob {
+                        0% { transform: translate(0px, 0px) scale(1); }
+                        33% { transform: translate(30px, -50px) scale(1.1); }
+                        66% { transform: translate(-20px, 20px) scale(0.9); }
+                        100% { transform: translate(0px, 0px) scale(1); }
+                    }
+                    .animate-blob {
+                        animation: blob 7s infinite;
+                    }
+                    .animation-delay-2000 {
+                        animation-delay: 2s;
+                    }
+                    .animation-delay-4000 {
+                        animation-delay: 4s;
+                    }
+                `}</style>
+            </section>
 
     );
 };
@@ -218,18 +223,19 @@ const Categories = () => {
         <section className="py-16 sm:py-24 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center">
+                    
                     <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">Explore Our Top Categories</h2>
-                    <p className="mt-4 text-lg text-gray-600">Find the right course for you from our most popular subjects.</p>
+                    <p className="mt-4 text-base sm:text-lg text-gray-600">Find the right course for you from our most popular subjects.</p>
                 </div>
-                <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4">
                     {topCategories.map(category => (
-                        <Link to="/course" key={category.name} className="group p-6 bg-gray-50 rounded-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                           <div className="flex items-center justify-center h-12 w-12 rounded-md bg-purple-100 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <Link to="/course" key={category.name} className="group p-6 bg-gray-50 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 transform border border-gray-100">
+                           <div className="flex items-center justify-center h-12 w-12 rounded-full bg-purple-100 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
                                 {category.icon}
                            </div>
                             <div className="mt-5">
-                                <h3 className="text-lg font-semibold text-gray-900">{category.name}</h3>
-                                <p className="mt-2 text-base text-gray-500">{category.courses}</p>
+                                <h3 className="text-lg font-semibold text-gray-900 group-hover:text-purple-700">{category.name}</h3>
+                                <p className="mt-2 text-sm text-gray-500">{category.courses}</p>
                             </div>
                         </Link>
                     ))}
@@ -250,52 +256,53 @@ const PopularCourses = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">Our Most Popular Courses</h2>
-                    <p className="mt-4 text-lg text-gray-600">Hand-picked courses by our team to help you on your learning journey.</p>
+                    <p className="mt-4 text-base sm:text-lg text-gray-600">Hand-picked courses by our team to help you on your learning journey.</p>
                 </div>
-                <div className="flex justify-center mb-10">
-                    <div className="flex space-x-2 bg-white p-2 rounded-lg shadow-md">
+                <div className="flex justify-center mb-10 overflow-x-auto"> 
+                    <div className="flex space-x-2 bg-white p-2 rounded-lg shadow-md flex-shrink-0">
                         {tabs.map(tab => (
                              <button
-                                key={tab}
-                                onClick={() => setActiveTab(tab)}
-                                className={`px-4 sm:px-6 py-2 text-sm sm:text-base font-medium rounded-md transition-colors capitalize ${
-                                    activeTab === tab ? 'bg-purple-600 text-white shadow' : 'text-gray-600 hover:bg-purple-100'
-                                }`}
+                                 key={tab}
+                                 onClick={() => setActiveTab(tab)}
+                                 className={`px-3 sm:px-6 py-2 text-sm font-medium rounded-lg transition-colors capitalize whitespace-nowrap ${
+                                     activeTab === tab ? 'bg-purple-600 text-white shadow' : 'text-gray-600 hover:bg-purple-100'
+                                 }`}
                             >
                                 {tab}
                             </button>
                         ))}
                     </div>
                 </div>
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+               
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                     {filteredCourses.map((course, index) => (
-                        <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden group flex flex-col">
+                        <div key={index} className="bg-white rounded-xl shadow-xl overflow-hidden group flex flex-col transform hover:scale-[1.02] transition-transform duration-300">
                             <div className="relative">
-                                <img src={course.image} alt={course.title} className="w-full h-48 object-cover"/>
-                                <div className="absolute top-3 right-3 bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded">{course.category}</div>
+                                <img src={course.image} alt={course.title} className="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300"/>
+                                <div className="absolute top-3 right-3 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">{course.category}</div>
                             </div>
                             <div className="p-5 flex flex-col flex-grow">
                                 <h3 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors flex-grow">{course.title}</h3>
                                 <p className="text-sm text-gray-500 mb-3">By {course.instructor}</p>
                                 <div className="flex items-center mb-4">
-                                    <span className="text-yellow-500 font-bold mr-1">{course.rating}</span>
+                                    <span className="text-yellow-500 font-bold text-base mr-1">{course.rating}</span>
                                     <div className="flex text-yellow-400">
                                         {[...Array(5)].map((_, i) => (
-                                            <StarIcon key={i} isFilled={i < Math.round(course.rating)}/>
+                                            <StarIcon key={i} className="w-4 h-4" isFilled={i < Math.round(course.rating)}/>
                                         ))}
                                     </div>
-                                    <span className="text-sm text-gray-500 ml-2">({course.reviews.toLocaleString()})</span>
+                                    <span className="text-xs text-gray-500 ml-2">({course.reviews.toLocaleString()})</span>
                                 </div>
                                 <div className="mt-auto pt-4 border-t border-gray-100 flex justify-between items-center">
                                     <p className="text-xl font-bold text-purple-600">{course.price}</p>
-                                    <Link to="/course" className="text-sm font-semibold text-purple-600 hover:text-purple-800">Enroll Now</Link>
+                                    <Link to="/course" className="text-sm font-semibold text-purple-600 hover:text-purple-800 transition">Enroll Now</Link>
                                 </div>
                             </div>
                         </div>
                     ))}
                 </div>
                 <div className="mt-16 text-center">
-                    <Link to="/course" className="inline-block bg-purple-600 text-white font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-purple-700 transition-transform hover:scale-105">
+                    <Link to="/course" className="inline-block bg-purple-600 text-white font-semibold px-8 py-3 rounded-lg shadow-lg hover:bg-purple-700 transition-transform hover:scale-[1.02]">
                         View All Courses
                     </Link>
                 </div>
@@ -308,22 +315,28 @@ const Instructor = () => {
     return (
         <section className="bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-                <div className="bg-purple-600 rounded-lg shadow-xl overflow-hidden lg:grid lg:grid-cols-2 lg:gap-4">
-                    <div className="pt-10 pb-12 px-6 sm:pt-16 sm:px-16 lg:py-16 lg:pr-0 xl:py-20 xl:px-20">
+                <div className="bg-purple-600 rounded-xl shadow-xl overflow-hidden lg:grid lg:grid-cols-2 lg:gap-4">
+                    
+                    <div className="pt-10 pb-12 px-6 sm:px-12 lg:py-16 lg:pr-0 xl:py-20 xl:px-20 text-center lg:text-left">
                         <div className="lg:self-center">
+                            
                             <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
                                 <span className="block">Become an Instructor Today</span>
                             </h2>
-                            <p className="mt-4 text-lg leading-6 text-purple-200">
+                            <p className="mt-4 text-base sm:text-lg leading-6 text-purple-200">
                                 Join our community of expert instructors and share your knowledge with millions of students around the world. Earn money and make a real impact.
                             </p>
-                            <Link to="/instructor" className="mt-8 bg-white border border-transparent rounded-md shadow px-6 py-3 inline-flex items-center text-base font-medium text-purple-600 hover:bg-purple-50 transition">
+                            <Link to="/instructor" className="mt-8 bg-white border border-transparent rounded-lg shadow px-6 py-3 inline-flex items-center text-base font-medium text-purple-600 hover:bg-purple-50 transition">
                                 Start Teaching
                             </Link>
                         </div>
                     </div>
-                    <div className="hidden lg:block aspect-w-5 aspect-h-3 md:aspect-w-2 md:aspect-h-1 -mt-6">
-                        <img className="transform translate-x-6 translate-y-6 rounded-md object-cover object-left-top sm:translate-x-16 lg:translate-y-20" src="https://observatory.tec.mx/wp-content/uploads/2020/09/maestroprofesorinstructor.jpg" alt="Instructor teaching"/>
+                    
+                    <div className="hidden lg:block relative">
+                        
+                        <div className="absolute inset-0 overflow-hidden rounded-r-xl">
+                            <img className="w-full h-full object-cover transform translate-x-6 translate-y-6 lg:translate-y-12 lg:translate-x-12" src="https://observatory.tec.mx/wp-content/uploads/2020/09/maestroprofesorinstructor.jpg" alt="Instructor teaching"/>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -333,24 +346,23 @@ const Instructor = () => {
 
 
 const Memo = () => {
-    return (      
-      <section className="mb-20 max-w-7xl mx-auto">
+    return (       
+      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Row 2: Student Engagement */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="shadow-2xl rounded-2xl overflow-hidden">
-            {/* Placeholder image for student engagement/real-world practice */}
+          <div className="shadow-2xl rounded-2xl overflow-hidden order-1 lg:order-2"> 
             <img 
               src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=1200&q=80" 
               alt="Students collaborating on a coding project" 
-              className="w-full h-80 object-cover"
+              className="w-full h-64 sm:h-80 object-cover" 
             />
           </div>
-          <div>
-            <h2 className="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+          <div className="order-2 lg:order-1 text-center lg:text-left">
+            
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
               Engage students with <span className="text-purple-600">real-world practice</span>
             </h2>
-            <p className="text-gray-600 dark:text-gray-300 text-lg">
+            <p className="text-gray-600 text-base sm:text-lg">
               Engage your students with proven, practice-oriented courses designed with the end in mind: the skills required for a job. Learners build confidence and proficiency through interactive, hands-on learning experiences.
             </p>
           </div>
@@ -364,15 +376,16 @@ const Testimonials = () => {
         <section className="bg-purple-50 py-16 sm:py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                  <div className="text-center mb-12">
+                    
                     <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">What Our Students Say</h2>
-                    <p className="mt-4 text-lg text-gray-600">Real stories from students who've achieved their goals with SKILLMINE.</p>
+                    <p className="mt-4 text-base sm:text-lg text-gray-600">Real stories from students who've achieved their goals with SKILLMINE.</p>
                 </div>
-                <div className="grid gap-8 lg:grid-cols-3">
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     {testimonials.map(testimonial => (
-                        <div key={testimonial.name} className="bg-white p-8 rounded-lg shadow-md">
-                            <p className="text-gray-600 italic">"{testimonial.quote}"</p>
+                        <div key={testimonial.name} className="bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                            <p className="text-gray-600 italic text-base sm:text-lg">"{testimonial.quote}"</p>
                             <div className="mt-6 flex items-center">
-                                <img src={testimonial.image} alt={testimonial.name} className="w-12 h-12 rounded-full"/>
+                                <img src={testimonial.image} alt={testimonial.name} className="w-12 h-12 rounded-full object-cover"/>
                                 <div className="ml-4">
                                     <p className="font-semibold text-gray-900">{testimonial.name}</p>
                                     <p className="text-sm text-gray-500">{testimonial.course}</p>
@@ -390,40 +403,41 @@ const Footer = () => {
     return (
         <footer className="bg-gray-900 text-white">
             <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12">
                     <div>
                         <h3 className='font-bold text-xl mb-4'>SKILL<span className='text-purple-500'>MINE</span></h3>
-                        <p className="text-gray-400">Learn, grow, and achieve your goals with our expert-led online courses.</p>
+                        <p className="text-gray-400 text-sm">Learn, grow, and achieve your goals with our expert-led online courses.</p>
                     </div>
                     <div>
                         <h3 className="text-lg font-semibold mb-4">Courses</h3>
-                        <ul className="space-y-2">
-                            <li><a href="#" className="text-gray-400 hover:text-white">Programming</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Design</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Business</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Marketing</a></li>
+                        <ul className="space-y-2 text-sm"> 
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Programming</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Design</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Business</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Marketing</a></li>
                         </ul>
                     </div>
                     <div>
                          <h3 className="text-lg font-semibold mb-4">Company</h3>
-                         <ul className="space-y-2">
-                            <li><a href="#" className="text-gray-400 hover:text-white">About Us</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Careers</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Press</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Blog</a></li>
+                         <ul className="space-y-2 text-sm">
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">About Us</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Careers</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Press</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Blog</a></li>
                         </ul>
                     </div>
                     <div>
                          <h3 className="text-lg font-semibold mb-4">Support</h3>
-                         <ul className="space-y-2">
-                            <li><a href="#" className="text-gray-400 hover:text-white">Contact</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Help Center</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Terms of Service</a></li>
-                            <li><a href="#" className="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                         <ul className="space-y-2 text-sm">
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Contact</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Help Center</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                            <li><a href="#" className="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
                         </ul>
                     </div>
                 </div>
-                <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-500">
+                <div className="mt-8 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
                     <p>&copy; 2024 SKILLMINE. All rights reserved.</p>
                 </div>
             </div>
@@ -435,7 +449,7 @@ const LandingPage = () => {
     return (
         <div className="bg-white">
             <main>
-                <Hero />
+                <Hero/>
                 <Categories />
                 <PopularCourses />
                 <Instructor />
